@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>স্টাইলিশ নেম জেনারেটর – DARK NEXUS v18.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    body{
+        margin:0; padding:0;
+        font-family:'Kalam','Share Tech Mono',cursive;
+        background:#0a0a0a;
+        color:#00ff88;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        min-height:100vh;
+    }
+    h1{
+        margin:20px 0 10px;
+        font-size:2rem;
+        text-align:center;
+        color:#ffea00;
+    }
+    .search-box{
+        width:90%;
+        max-width:500px;
+        display:flex;
+        gap:8px;
+        margin-bottom:15px;
+    }
+    .search-box input{
+        flex:1;
+        padding:12px 10px;
+        font-size:1.1rem;
+        border:2px solid #00ff88;
+        border-radius:6px;
+        background:#111;
+        color:#00ff88;
+        outline:none;
+    }
+    .search-box button{
+        padding:12px 20px;
+        font-size:1.1rem;
+        border:none;
+        border-radius:6px;
+        background:#00ff88;
+        color:#000;
+        cursor:pointer;
+        transition:background .2s;
+    }
+    .search-box button:hover{
+        background:#66ffcc;
+    }
+    .results{
+        width:90%;
+        max-width:800px;
+        display:grid;
+        grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+        gap:12px;
+    }
+    .card{
+        background:#111;
+        border:2px solid #00ff88;
+        border-radius:8px;
+        padding:12px;
+        position:relative;
+        word-break:break-all;
+        cursor:pointer;
+        transition:transform .2s,background .2s;
+    }
+    .card:hover{
+        transform:scale(1.03);
+        background:#1a1a1a;
+    }
+    .copy-btn{
+        position:absolute;
+        top:6px; right:6px;
+        background:#ffea00;
+        border:none;
+        border-radius:4px;
+        padding:2px 6px;
+        font-size:0.8rem;
+        cursor:pointer;
+        opacity:0;
+        transition:opacity .2s;
+    }
+    .card:hover .copy-btn{opacity:1;}
+    .footer{
+        margin-top:auto;
+        padding:10px;
+        font-size:0.9rem;
+        color:#666;
+    }
+    @media (max-width:480px){
+        h1{font-size:1.6rem;}
+        .search-box input,.search-box button{font-size:1rem;}
+    }
+</style>
+</head>
+<body>
+
+<h1>স্টাইলিশ নেম জেনারেটর</h1>
+
+<div class="search-box">
+    <input type="text" id="nameInput" placeholder="আপনার নাম লিখুন... (উদা: রাহুল)">
+    <button onclick="generate()">সার্চ</button>
+</div>
+
+<div class="results" id="resultContainer"></div>
+
+<div class="footer">
+    Developed by <b>নাঈম ভাই (DARK NEXUS)</b> | © 2026
+</div>
+
+<script>
+/* ---------- Helper Functions ---------- */
+function leet(str){
+    const map={'a':'4','e':'3','i':'1','o':'0','s':'5','t':'7','A':'4','E':'3','I':'1','O':'0','S':'5','T':'7'};
+    return str.replace(/[aeiosAEIOS]/g,ch=>map[ch]||ch);
+}
+function reverse(str){return str.split('').reverse().join('');}
+function surround(str, sym){return sym+str+sym;}
+function fancyUnicode(str){
+    const fancy='𝕬𝕭𝕮𝕯𝕰𝕱𝕲𝕳𝕴𝕵𝕶𝕷𝕸𝕹𝕺𝕻𝕼𝕽𝕾𝕿𝖀𝖁𝖂𝖃𝖄𝖅𝖆𝖇𝖈𝖉𝖊𝖋𝖌𝖍𝖎𝖏𝖐𝖑𝖒𝖓𝖔𝖕𝖖𝖗𝖘𝖙𝖚𝖛𝖜𝖝𝖞𝖟';
+    const plain='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+    return str.split('').map(ch=> {
+        const idx=plain.indexOf(ch);
+        return idx!==-1? fancy[idx] : ch;
+    }).join('');
+}
+function randomEmoji(){
+    const emojis=['✨','🔥','💎','🚀','🌟','🎉','🧩','🦾','⚡','🌈','🎈','💥'];
+    return emojis[Math.floor(Math.random()*emojis.length)];
+}
+
+/* ---------- Main Generator ---------- */
+function generate(){
+    const name=document.getElementById('nameInput').value.trim();
+    const container=document.getElementById('resultContainer');
+    container.innerHTML='';
+    if(!name){
+        alert('দয়া করে নাম লিখুন!');
+        return;
+    }
+
+    const styles=[
+        name,
+        name.toUpperCase(),
+        name.toLowerCase(),
+        leet(name),
+        reverse(name),
+        surround(name, '✦'),               // ✦name✦
+        surround(name, '❖'),               // ❖name❖
+        `${randomEmoji()} ${name} ${randomEmoji()}`,
+        fancyUnicode(name),
+        `${name}™`,
+        `🅿️ ${name}`,
+        `🌀${name}🌀`,
+        `${name}💎`,
+        `«${name}»`,
+        `『${name}』`,
+        `${name} ★`,
+        `⚡${name}⚡`,
+        `【${name}】`,
+        `${name} 🎶`,
+        `${name} 🎯`,
+        `${name} 🛡️`,
+        `${name} 🌹`,
+        `${name} 🌌`,
+        `${name} 🧿`
+    ];
+
+    // Remove duplicates
+    const uniq = [...new Set(styles)];
+
+    uniq.forEach(text=>{
+        const card=document.createElement('div');
+        card.className='card';
+        card.textContent=text;
+        card.title='ক্লিক করে কপি করুন';
+        card.onclick=()=>copyToClipboard(text, card);
+        const copyBtn=document.createElement('button');
+        copyBtn.className='copy-btn';
+        copyBtn.textContent='📋';
+        copyBtn.title='ক্লিপবোর্ডে কপি';
+        copyBtn.onclick=e=>{ e.stopPropagation(); copyToClipboard(text, card); };
+        card.appendChild(copyBtn);
+        container.appendChild(card);
+    });
+}
+
+/* ---------- Clipboard Helper ---------- */
+function copyToClipboard(text, element){
+    navigator.clipboard.writeText(text).then(()=>{
+        const origBg=element.style.background;
+        element.style.background='#004400';
+        setTimeout(()=>element.style.background=origBg, 600);
+    }).catch(()=>alert('ক্লিপবোর্ডে কপি করতে ব্যর্থ!'));
+}
+
+/* ---------- Optional: Play beep on generate ---------- */
+function beep(){
+    const ctx = new (window.AudioContext||window.webkitAudioContext)();
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type='sine'; o.frequency.value=750;
+    g.gain.value=0.08;
+    o.connect(g); g.connect(ctx.destination);
+    o.start();
+    o.stop(ctx.currentTime+0.08);
+}
+document.querySelector('button').addEventListener('click',beep);
+</script>
+</body>
+</html>
